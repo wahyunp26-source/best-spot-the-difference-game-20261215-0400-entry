@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true">✉</div>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p id="scene-place">Spot the difference · six postcards, 42 secrets</p>
+      </div>
+    </div>
+    <div id="counter" role="status" aria-live="polite">
+      <span id="counter-found">0 / 7 FOUND</span>
+      <span id="counter-remain">7 REMAIN</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><label>TIME</label><strong id="stat-time">0:00</strong></div>
+      <div class="stat"><label>SCORE</label><strong id="stat-score">0</strong></div>
+      <div class="stat"><label>HEARTS</label><strong id="stat-hearts">♥♥♥</strong></div>
+      <div class="stat"><label>HINTS</label><strong id="stat-hints">✦✦✦</strong></div>
+    </div>
+  </header>
+
+  <nav id="scene-tabs" aria-label="Choose a postcard"></nav>
+
+  <section id="stage-wrap">
+    <canvas id="stage" width="1248" height="552" aria-label="Two nearly identical postcards. Click a difference on either picture."></canvas>
+    <div id="toast" hidden></div>
+    <div id="overlay" hidden>
+      <div class="card">
+        <div class="card-stamp" aria-hidden="true">✉</div>
+        <h2 id="overlay-title">Postcard complete!</h2>
+        <p id="overlay-stars">★★★</p>
+        <p id="overlay-text"></p>
+        <div id="overlay-map"></div>
+        <div class="card-actions">
+          <button id="btn-replay" type="button">↻ Replay</button>
+          <button id="btn-next" type="button">Next postcard →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="controls">
+    <button id="btn-hint" type="button">✦ Hint <kbd>H</kbd></button>
+    <button id="btn-restart" type="button">↻ Restart <kbd>R</kbd></button>
+    <button id="btn-sound" type="button">♪ Sound <kbd>M</kbd></button>
+    <p class="how">Click either picture · hover = twin magnifier · <kbd>←↑↓→</kbd>+<kbd>Enter</kbd> mark · <kbd>1</kbd>–<kbd>6</kbd> postcards · wrong = −♥ +10s</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
